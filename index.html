@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTrack Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+
+<div id="successAlert"></div>
+
+
+<div id="toast"></div>
+
+<div id="registerPage" class="auth-page">
+
+  <div class="auth-panel-left">
+    <div class="brand-name">💰 FinTrack Pro</div>
+    <div class="brand-tagline">Track your money. See where it really goes. No server required.</div>
+
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-icon">📊</div>
+        <span>Live cash flow charts</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🏷️</div>
+        <span>Category tracking</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🌙</div>
+        <span>Dark mode + multi-currency</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔒</div>
+        <span>All data stays on your browser</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-panel-right">
+    <div class="auth-form-box">
+      <div class="auth-heading">Create account</div>
+      <div class="auth-subheading">Sign up to start tracking your finances.</div>
+
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" id="reg_name" placeholder="Aman Jain">
+        <div class="err-msg" id="reg_name_err">Please enter your full name</div>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="reg_email" placeholder="aman@example.com">
+        <div class="err-msg" id="reg_email_err">Enter a valid email</div>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="reg_pass" placeholder="Min 6 characters" oninput="updateStrength()">
+        <div class="pw-strength-bars">
+          <div class="pw-bar" id="bar1"></div>
+          <div class="pw-bar" id="bar2"></div>
+          <div class="pw-bar" id="bar3"></div>
+          <div class="pw-bar" id="bar4"></div>
+        </div>
+        <div class="pw-strength-text" id="strength_text"></div>
+        <div class="err-msg" id="reg_pass_err">Password must be at least 6 characters</div>
+      </div>
+
+      <div class="field">
+        <label>Confirm Password</label>
+        <input type="password" id="reg_confirm" placeholder="Same password again">
+        <div class="err-msg" id="reg_confirm_err">Passwords don't match</div>
+      </div>
+
+      <button class="auth-submit-btn" onclick="handleRegister()">Create Account →</button>
+
+      <div class="auth-switch-text">
+        Already have an account? <span onclick="goTo('login')">Sign in here</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<div id="loginPage" class="auth-page" style="display:none">
+
+  <div class="auth-panel-left">
+    <div class="brand-name">💰 FinTrack Pro</div>
+    <div class="brand-tagline">Welcome back! Your data is right where you left it.</div>
+
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-icon">📈</div>
+        <span>Income & expense tracking</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💳</div>
+        <span>Real-time balance updates</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🗂️</div>
+        <span>Filter by type & category</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📱</div>
+        <span>Works on any device</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-panel-right">
+    <div class="auth-form-box">
+      <div class="auth-heading">Welcome back 👋</div>
+      <div class="auth-subheading">Sign in to your account to continue.</div>
+
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="login_email" placeholder="your@email.com">
+        <div class="err-msg" id="login_email_err">Email not found</div>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="login_pass" placeholder="Your password">
+        <div class="err-msg" id="login_pass_err">Incorrect password</div>
+      </div>
+
+      <button class="auth-submit-btn" onclick="handleLogin()">Sign In →</button>
+
+      <div class="auth-switch-text">
+        New here? <span onclick="goTo('register')">Create an account</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+<div id="app" style="display:none">
+
+  <nav>
+    <div class="nav-brand">💰 FinTrack <em>Pro</em></div>
+
+    <div class="nav-links">
+      <button class="nav-btn active" id="navDashBtn" onclick="switchSection('dashboard')">Dashboard</button>
+      <button class="nav-btn" id="navSettingsBtn" onclick="switchSection('settings')">Settings</button>
+    </div>
+
+    <div class="nav-right">
+      <div class="user-chip">
+        <div class="avatar" id="avatarEl"></div>
+        <span id="greetingEl"></span>
+      </div>
+      <button class="btn-add" onclick="openAddModal()">+ Add</button>
+      <button class="btn-logout" onclick="handleLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- DASHBOARD Part -->
+    <div id="dashboardSection" class="section visible">
+
+      <div class="cards-row">
+        <div class="card">
+          <div class="card-label">💳 Balance</div>
+          <div class="card-num purple" id="c_balance">₹0.00</div>
+          <div class="card-hint" id="c_balance_hint">no transactions yet</div>
+        </div>
+        <div class="card">
+          <div class="card-label">📈 Income</div>
+          <div class="card-num green" id="c_income">₹0.00</div>
+          <div class="badge green" id="c_income_count">0 entries</div>
+        </div>
+        <div class="card">
+          <div class="card-label">📉 Expense</div>
+          <div class="card-num red" id="c_expense">₹0.00</div>
+          <div class="badge red" id="c_expense_count">0 entries</div>
+        </div>
+        <div class="card">
+          <div class="card-label">🔢 Total</div>
+          <div class="card-num purple" id="c_total">0</div>
+          <div class="badge purple" id="c_savings">0% saved</div>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-top">
+          <div class="chart-title">Cash Flow</div>
+          <div class="chart-legend">
+            <div class="legend-dot"><div class="dot" style="background:#16a34a"></div> Income</div>
+            <div class="legend-dot"><div class="dot" style="background:#dc2626"></div> Expense</div>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="myChart"></canvas>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-header">
+          <div class="table-title">Transactions</div>
+          <div class="filter-btns">
+            <button class="filter-btn on" id="fb_all"     onclick="applyFilter('all')">All</button>
+            <button class="filter-btn"    id="fb_income"  onclick="applyFilter('income')">Income</button>
+            <button class="filter-btn"    id="fb_expense" onclick="applyFilter('expense')">Expense</button>
+          </div>
+        </div>
+        <div id="tableArea"></div>
+      </div>
+
+    </div>
+
+    <!-- SETTINGS part -->
+    <div id="settingsSection" class="section">
+      <div class="settings-title">Settings</div>
+
+      <div class="settings-grid">
+
+        <div class="settings-card">
+          <div class="sc-title">Profile</div>
+          <div class="sc-desc">Change how your name appears</div>
+          <div class="field" style="margin-bottom:12px">
+            <label>Display Name</label>
+            <input type="text" id="s_name" placeholder="Your name">
+          </div>
+          <button class="btn-save" style="width:100%;padding:9px;border-radius:8px;font-weight:600;font-size:13.5px" onclick="saveName()">Save</button>
+        </div>
+
+        <div class="settings-card">
+          <div class="sc-title">Preferences</div>
+          <div class="sc-desc">Currency and display options</div>
+
+          <div class="sc-row">
+            <div>
+              <div class="sc-row-label">Currency</div>
+              <div class="sc-row-sub">Used on all amounts</div>
+            </div>
+            <select id="s_currency" onchange="changeCurrency()">
+              <option value="₹">₹ INR</option>
+              <option value="$">$ USD</option>
+              <option value="€">€ EUR</option>
+              <option value="£">£ GBP</option>
+              <option value="¥">¥ JPY</option>
+            </select>
+          </div>
+
+          <div class="sc-row">
+            <div>
+              <div class="sc-row-label">Dark Mode</div>
+              <div class="sc-row-sub">Toggle dark theme</div>
+            </div>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="s_dark" onchange="toggleDark()">
+              <div class="toggle-track"></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-card full">
+          <div class="sc-title">Danger Zone</div>
+          <div class="sc-desc">This will delete all your transactions permanently</div>
+          <button class="danger-btn" onclick="resetData()">🗑️ Delete All Data</button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+
+<div class="overlay" id="modalOverlay" onclick="overlayClick(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">Add Transaction</div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="type-switch">
+      <button class="type-opt income" id="opt_income"  onclick="setType('income')">▲ Income</button>
+      <button class="type-opt"        id="opt_expense" onclick="setType('expense')">▼ Expense</button>
+    </div>
+
+    <div class="form-row">
+      <div class="f-group span2">
+        <label>Description</label>
+        <input type="text" id="t_desc" placeholder="e.g. Grocery shopping">
+      </div>
+      <div class="f-group">
+        <label>Amount</label>
+        <input type="number" id="t_amount" placeholder="0.00" min="0">
+      </div>
+      <div class="f-group">
+        <label>Date</label>
+        <input type="date" id="t_date">
+      </div>
+      <div class="f-group span2">
+        <label>Category</label>
+        <select id="t_category">
+          <option value="">Pick a category...</option>
+          <option>Food & Dining</option>
+          <option>Shopping</option>
+          <option>Recharge & Bills</option>
+          <option>Petrol & Auto</option>
+          <option>Utilities</option>
+          <option>Salary</option>
+          <option>Entertainment</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save"   onclick="addTransaction()">Save Transaction</button>
+    </div>
+  </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
